@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowledgeBot - Load Website</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/loader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Orbital Background -->
+    <div class="orbital-bg">
+        <div class="orbital-circle circle-1"></div>
+        <div class="orbital-circle circle-2"></div>
+        <div class="orbital-circle circle-3"></div>
+        <div class="orbital-circle circle-4"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Loader Container -->
+    <div class="loader-container">
+        <!-- 3D Logo -->
+        <div class="loader-logo-3d">
+            <div class="loader-logo-cube">
+                <div class="cube-face front">KB</div>
+                <div class="cube-face back">AI</div>
+                <div class="cube-face right">⚡</div>
+                <div class="cube-face left">🌐</div>
+                <div class="cube-face top">✨</div>
+                <div class="cube-face bottom">🔍</div>
+            </div>
+        </div>
+
+        <h1 class="loader-title">
+            <span class="gradient-text">Knowledge</span>Bot
+        </h1>
+        
+        <p class="loader-subtitle">
+            Load a website to start chatting with its content
+        </p>
+
+        <!-- URL Input Card -->
+        <div class="url-card">
+            <div class="url-card-inner">
+                <div class="url-header">
+                    <span class="header-icon">🌐</span>
+                    <h2>Enter Website URL</h2>
+                </div>
+                
+                <div class="url-input-group">
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        class="url-input-field" 
+                        placeholder="https://example.com"
+                        autofocus
+                    >
+                    <button id="loadUrlBtn" class="load-btn">
+                        <span class="btn-icon">🚀</span>
+                        <span>Load Website</span>
+                    </button>
+                </div>
+
+                <!-- Examples -->
+                <div class="url-examples">
+                    <p>Try examples:</p>
+                    <div class="example-chips">
+                        <button class="example-chip" data-url="https://en.wikipedia.org/wiki/Artificial_intelligence">
+                            <span class="chip-icon">🧠</span> AI Wikipedia
+                        </button>
+                        <button class="example-chip" data-url="https://en.wikipedia.org/wiki/Python_(programming_language)">
+                            <span class="chip-icon">🐍</span> Python Wiki
+                        </button>
+                        <button class="example-chip" data-url="https://example.com">
+                            <span class="chip-icon">📄</span> Example.com
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Card -->
+        <div id="progressCard" class="progress-card" style="display: none;">
+            <div class="progress-header">
+                <span class="progress-icon">⚙️</span>
+                <span id="progressTitle">Processing Website</span>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+            
+            <div class="progress-message" id="progressMessage">
+                Starting...
+            </div>
+            
+            <div class="progress-steps">
+                <div class="step" id="step1">
+                    <span class="step-indicator">1</span>
+                    <span class="step-text">Crawling website</span>
+                    <span class="step-status" id="step1Status">⏳</span>
+                </div>
+                <div class="step" id="step2">
+                    <span class="step-indicator">2</span>
+                    <span class="step-text">Processing content</span>
+                    <span class="step-status" id="step2Status">⏳</span>
+                </div>
+                <div class="step" id="step3">
+                    <span class="step-indicator">3</span>
+                    <span class="step-text">Building knowledge base</span>
+                    <span class="step-status" id="step3Status">⏳</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Card -->
+        <div id="successCard" class="success-card" style="display: none;">
+            <div class="success-animation">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            
+            <h3>Website Loaded Successfully!</h3>
+            <p id="successUrl" class="success-url"></p>
+            <p class="success-stats" id="successStats"></p>
+            
+            <button id="goToChatBtn" class="chat-btn">
+                <span class="btn-icon">💬</span>
+                <span>Start Chatting</span>
+            </button>
+            
+            <button id="loadAnotherBtn" class="another-btn">
+                Load Another Website
+            </button>
+        </div>
+
+        <!-- Error Card -->
+        <div id="errorCard" class="error-card" style="display: none;">
+            <div class="error-icon">❌</div>
+            <h3>Loading Failed</h3>
+            <p id="errorMessage" class="error-message"></p>
+            <button id="tryAgainBtn" class="try-again-btn">
+                Try Again
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="loader-footer">
+            <p>✨ Your website data will be processed locally</p>
+        </div>
+    </div>
+
+    <script src="/static/loader.js"></script>
+    <script>
+    // Debug function
+    window.forceRedirect = function() {
+        window.location.href = '/chat';
+    }
+    </script>
+    <button onclick="forceRedirect()" style="position:fixed; bottom:20px; right:20px; z-index:9999; padding:10px; background:blue; color:white; border:none; border-radius:5px;">
+        Force Redirect
+    </button>
+    <!-- Debug buttons - remove after fixing -->
+<div style="position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; gap:10px;">
+    <button onclick="console.log('Manual redirect'); window.location.href='/chat'" 
+            style="padding:10px 20px; background:#2563eb; color:white; border:none; border-radius:8px; cursor:pointer;">
+        Manual Redirect
+    </button>
+    <button onclick="console.log('Force reload'); location.reload()" 
+            style="padding:10px 20px; background:#64748b; color:white; border:none; border-radius:8px; cursor:pointer;">
+        Reload Page
+    </button>
+</div>
+<!-- AUTO-REDIRECT FIX - This will force redirect when website loads -->
+<script>
+// ============================================
+// ULTIMATE FIX - Multiple redirect methods
+// ============================================
+
+(function() {
+    console.log('🔧 AUTO-REDIRECT FIX LOADED');
+    
+    // Method 1: Watch for changes in the success card style
+    function setupRedirectWatcher() {
+        console.log('👀 Setting up redirect watcher...');
+        
+        // Check every second if we should redirect
+        const checkInterval = setInterval(function() {
+            const successCard = document.getElementById('successCard');
+            const progressCard = document.getElementById('progressCard');
+            
+            if (successCard && successCard.style.display === 'block') {
+                console.log('✅ SUCCESS CARD VISIBLE - REDIRECTING NOW!');
+                clearInterval(checkInterval);
+                
+                // Short delay to show success message, then redirect
+                setTimeout(function() {
+                    console.log('🚀 REDIRECTING TO CHAT...');
+                    window.location.href = '/chat';
+                }, 1500); // 1.5 second delay so user sees success
+            }
+            
+            // Also check if progress is 100% but success card not showing
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar && progressBar.style.width === '100%') {
+                console.log('📊 Progress 100% detected');
+                // Force show success card if not shown
+                if (successCard && successCard.style.display !== 'block') {
+                    successCard.style.display = 'block';
+                    if (progressCard) progressCard.style.display = 'none';
+                }
+            }
+        }, 500); // Check every 500ms
+        
+        // Also watch for API response that indicates completion
+        const originalFetch = window.fetch;
+        window.fetch = function() {
+            return originalFetch.apply(this, arguments).then(function(response) {
+                // Clone response so we can read it twice
+                const clonedResponse = response.clone();
+                
+                // Check if this is a status check response
+                if (arguments[0] === '/api/processing-status') {
+                    clonedResponse.json().then(function(data) {
+                        if (data.status === 'complete' || data.progress === 100) {
+                            console.log('🎯 API says complete! Redirecting...', data);
+                            setTimeout(function() {
+                                window.location.href = '/chat';
+                            }, 1500);
+                        }
+                    }).catch(function(e) {
+                        // Ignore JSON parsing errors
+                    });
+                }
+                
+                return response;
+            });
+        };
+    }
+    
+    // Method 2: Direct button click simulation
+    function setupButtonClicker() {
+        console.log('🔘 Setting up button clicker...');
+        
+        const clickInterval = setInterval(function() {
+            const chatBtn = document.getElementById('goToChatBtn');
+            const successCard = document.getElementById('successCard');
+            
+            if (chatBtn && successCard && successCard.style.display === 'block') {
+                console.log('🖱️ Clicking Start Chatting button...');
+                clearInterval(clickInterval);
+                
+                // Click the button programmatically
+                setTimeout(function() {
+                    chatBtn.click();
+                }, 1000);
+            }
+        }, 500);
+    }
+    
+    // Method 3: Override the showSuccessCard function
+    function overrideShowSuccessCard() {
+        console.log('🔄 Overriding showSuccessCard function...');
+        
+        // Store original function if it exists
+        const originalShowSuccessCard = window.showSuccessCard;
+        
+        // Create our own version
+        window.showSuccessCard = function(url, chunks) {
+            console.log('✨ Custom showSuccessCard called');
+            
+            // Call original if it exists
+            if (originalShowSuccessCard) {
+                originalShowSuccessCard(url, chunks);
+            }
+            
+            // Show success card
+            const successCard = document.getElementById('successCard');
+            const progressCard = document.getElementById('progressCard');
+            
+            if (successCard) successCard.style.display = 'block';
+            if (progressCard) progressCard.style.display = 'none';
+            
+            // Update URL display
+            const successUrl = document.getElementById('successUrl');
+            if (successUrl) {
+                successUrl.textContent = url;
+                successUrl.href = url;
+            }
+            
+            const successStats = document.getElementById('successStats');
+            if (successStats) {
+                successStats.textContent = chunks ? `📊 ${chunks} chunks loaded` : '✅ Website loaded successfully';
+            }
+            
+            // REDIRECT AFTER DELAY
+            console.log('⏰ Setting redirect timer for 2 seconds');
+            setTimeout(function() {
+                console.log('🚀 AUTO-REDIRECTING NOW!');
+                window.location.href = '/chat';
+            }, 2000);
+        };
+    }
+    
+    // Method 4: MutationObserver to watch for DOM changes
+    function setupMutationObserver() {
+        console.log('👁️ Setting up MutationObserver...');
+        
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                // Check if success card style changed
+                if (mutation.target.id === 'successCard' && 
+                    mutation.attributeName === 'style') {
+                    
+                    const successCard = document.getElementById('successCard');
+                    if (successCard && successCard.style.display === 'block') {
+                        console.log('🔔 MutationObserver detected success card!');
+                        
+                        setTimeout(function() {
+                            console.log('🚀 MutationObserver redirecting...');
+                            window.location.href = '/chat';
+                        }, 2000);
+                    }
+                }
+            });
+        });
+        
+        const successCard = document.getElementById('successCard');
+        if (successCard) {
+            observer.observe(successCard, { attributes: true });
+            console.log('✅ Observer attached to success card');
+        }
+    }
+    
+    // Method 5: Simple timer-based redirect (most aggressive)
+    function setupAggressiveRedirect() {
+        console.log('⏱️ Setting up aggressive redirect timer...');
+        
+        let lastProgress = 0;
+        let stableCount = 0;
+        
+        setInterval(async function() {
+            try {
+                // Check status API
+                const response = await fetch('/api/processing-status');
+                const data = await response.json();
+                
+                console.log('📊 Progress check:', data.progress);
+                
+                if (data.progress === 100 || data.status === 'complete') {
+                    stableCount++;
+                    
+                    // If we see 100% three times in a row, redirect
+                    if (stableCount >= 3) {
+                        console.log('🎯 Processing complete confirmed!');
+                        setTimeout(function() {
+                            window.location.href = '/chat';
+                        }, 1000);
+                    }
+                } else {
+                    stableCount = 0;
+                }
+                
+                lastProgress = data.progress;
+            } catch (e) {
+                // Ignore errors
+            }
+        }, 2000); // Check every 2 seconds
+    }
+    
+    // Start all methods
+    setTimeout(function() {
+        setupRedirectWatcher();
+        setupButtonClicker();
+        overrideShowSuccessCard();
+        setupMutationObserver();
+        setupAggressiveRedirect();
+        
+        // Also add direct click handler to button
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#goToChatBtn')) {
+                console.log('🎯 Button clicked manually');
+                window.location.href = '/chat';
+            }
+        }, true);
+        
+        console.log('✅ ALL REDIRECT METHODS ACTIVATED');
+    }, 1000);
+})();
+
+// Emergency manual redirect function
+window.emergencyRedirect = function() {
+    window.location.href = '/chat';
+};
+
+// Auto-redirect when progress hits 100% in the UI
+setInterval(function() {
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar && progressBar.style.width === '100%') {
+        console.log('📊 Progress bar at 100% - redirecting');
+        window.location.href = '/chat';
+    }
+}, 1000);
+</script>
+
+<!-- Emergency redirect button (always visible) -->
+<div style="position: fixed; bottom: 20px; left: 20px; z-index: 99999;">
+    <button onclick="window.location.href='/chat'" 
+            style="background: #2563eb; color: white; border: none; border-radius: 50px; padding: 12px 24px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(37,99,235,0.5);">
+        🚀 Go to Chat Now
+    </button>
+</div>
+</body>
+</html>

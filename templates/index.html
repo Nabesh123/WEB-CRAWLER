@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowledgeBot - Chat Interface</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Orbital Background -->
+    <div class="orbital-bg">
+        <div class="orbital-circle circle-1"></div>
+        <div class="orbital-circle circle-2"></div>
+        <div class="orbital-circle circle-3"></div>
+        <div class="orbital-circle circle-4"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <!-- Website Info -->
+                <div class="website-info">
+                    <div class="info-header">
+                        <span class="info-icon">🌐</span>
+                        <h3>Current Website</h3>
+                    </div>
+                    <div class="info-content">
+                        <a href="{{ current_url }}" target="_blank" class="website-url" id="currentWebsite">
+                            {{ current_url }}
+                        </a>
+                        <div class="website-stats">
+                            <span class="stat" id="chunksCount">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Logo -->
+                <div class="logo-3d">
+                    <div class="logo-cube">
+                        <div class="cube-face front">KB</div>
+                        <div class="cube-face back">AI</div>
+                        <div class="cube-face right">⚡</div>
+                        <div class="cube-face left">🌐</div>
+                        <div class="cube-face top">✨</div>
+                        <div class="cube-face bottom">🔍</div>
+                    </div>
+                </div>
+
+                <div class="logo-wrapper">
+                    <h1 class="logo-text">
+                        <span class="logo-highlight">Knowledge</span>Bot
+                    </h1>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="status-container">
+                    <div class="pulse-ring"></div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span>Neural Active</span>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <a href="/" class="nav-link">
+                    <span class="nav-icon">←</span>
+                    <span>Load New Website</span>
+                </a>
+
+                <!-- Clear Button -->
+                <button id="clearBtn" class="clear-btn">
+                    <div class="btn-shine"></div>
+                    <span class="btn-icon">🗑️</span>
+                    <span>Clear Chat</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <div class="chat-container">
+                <!-- Header -->
+                <header class="chat-header">
+                    <h2>
+                        <span class="title-dot"></span>
+                        Neural Chat Interface
+                    </h2>
+                    <div class="counter-badge" id="msgBadge">
+                        <span class="counter-number">1</span>
+                        <span class="counter-text">message</span>
+                    </div>
+                </header>
+
+                <!-- Messages -->
+                <div class="messages-container" id="chatMessages">
+                    <!-- Welcome Message will be added by JS -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <!-- Suggestion Chips -->
+                    <div class="suggestions-wrapper" id="suggestions">
+                        <button class="suggestion-chip" onclick="fillQuestion('What is this website about?')">
+                            <div class="chip-glow"></div>
+                            <span class="chip-icon">🌐</span>
+                            <span>About site</span>
+                        </button>
+                        <button class="suggestion-chip" onclick="fillQuestion('Summarize the main content')">
+                            <div class="chip-glow"></div>
+                            <span class="chip-icon">📝</span>
+                            <span>Summarize</span>
+                        </button>
+                        <button class="suggestion-chip" onclick="fillQuestion('What are the key topics?')">
+                            <div class="chip-glow"></div>
+                            <span class="chip-icon">🔑</span>
+                            <span>Key topics</span>
+                        </button>
+                    </div>
+
+                    <!-- Input Wrapper -->
+                    <div class="input-wrapper">
+                        <div class="input-glow"></div>
+                        <textarea 
+                            id="chatInput" 
+                            class="chat-input" 
+                            placeholder="Ask me anything about this website..."
+                            rows="1"
+                        ></textarea>
+                        <button id="sendBtn" class="send-button">
+                            <div class="send-pulse"></div>
+                            <span class="send-icon">📤</span>
+                        </button>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="input-footer">
+                        <div class="hologram-line"></div>
+                        <span class="keyboard-hint">
+                            <kbd>↵</kbd> Send · <kbd>⇧</kbd>+<kbd>↵</kbd> New line
+                        </span>
+                        <div class="hologram-line"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
